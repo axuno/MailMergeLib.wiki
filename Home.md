@@ -4,6 +4,8 @@
 
 ### Send a single mail message
 
+	using MailMergeLib;
+
 	var variables = new Dictionary<string, object>() { { "Email", "sample@example.com" }, {"Name", "John Specimen"} };
 
 	// create a new message with plain text and HTML body parts
