@@ -13,11 +13,11 @@
 	var mmm = new MailMergeMessage("Personal message for {Name}", "This is pure text for {Name}",
 				"<html><head><title>No title</title></head><body>This is HTML text for {Name}</body></html>");
 
-	// want to see how the final message will look like? Just save it to file and explore.
-	// mmm.GetMimeMessage(variables).WriteTo("enter-your-filename-here.eml");
-
 	mmm.MailMergeAddresses.Add(new MailMergeAddress(MailAddressType.From, "whatever@example.com"));
 	mmm.MailMergeAddresses.Add(new MailMergeAddress(MailAddressType.To, "{Name}", "{Email}"));
+
+	// you want to see how the final message will look like? Just save it to a file and explore:
+	// mmm.GetMimeMessage(variables).WriteTo("enter-your-filename-here.eml");
 
 	var mms = new MailMergeSender();
 
