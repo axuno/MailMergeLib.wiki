@@ -28,3 +28,19 @@
 	mms.Config.SmtpClientConfig[0].MaxFailures = 3;
 
 	mms.Send(mmm, variables);
+
+### Send a mail message to a list of recipients
+
+Simply replace the variables part from the sample above with this:
+
+	var variables = new[]
+	{
+		new {
+			Email = "sample@example.com",
+			Name = "John Specimen",
+		},
+		new {
+			Email = "mary@example.com",
+			Name = "Mary Specimen",
+		}
+	};
