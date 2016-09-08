@@ -21,7 +21,7 @@
 
 	var mms = new MailMergeSender();
 
-	mms.MaxNumOfSmtpClients = 1;  // enough for a single email
+	mms.Config.MaxNumOfSmtpClients = 1;  // enough for a single email
 	mms.Config.SmtpClientConfig[0].MessageOutput = MessageOutput.SmtpServer;
 	mms.Config.SmtpClientConfig[0].ClientDomain = "mail.sample.com";
 	mms.Config.SmtpClientConfig[0].SmtpHost = "smtp.mailprovider.net";
