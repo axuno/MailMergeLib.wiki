@@ -30,7 +30,7 @@ mms.Config.SmtpClientConfig[0].SmtpPort = 587;
 mms.Config.SmtpClientConfig[0].NetworkCredential = new Credential("username", "password");
 mms.Config.SmtpClientConfig[0].MaxFailures = 3;
 
-mms.Send(mmm, variables);
+mms.Send(mmm, (object) variables);
 ```
 ### Send a mail message to a list of recipients
 
