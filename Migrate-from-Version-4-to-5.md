@@ -1,5 +1,3 @@
-# Migrate from Version 4 to Version 5.0.0
-
 The **major** changes are the following:
 * Instead of using ```System.Net.Mail``` in version 4,  version 5 uses ```MailKit``` and ```MimeKit```.
 * Instead of ```TextVariableManager``` the ```SmartFormat.Net``` library is used
