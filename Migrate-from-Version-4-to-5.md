@@ -79,7 +79,7 @@ This migration guide refers to versions 4.0.3 and 5.0.0.
 | Headers | HeaderList Headers |
 | DeliveryNotificationOptions | n/a |
 | Dispose() | Dispose() |
-| // using HtmlAgilityPack;ConvertHtmlToPlainText(IHtmlConverter converter) | // using AngleSharp;ConvertHtmlToPlainText(IHtmlConverter converter) |
+| // using HtmlAgilityPack;<br/>ConvertHtmlToPlainText(IHtmlConverter converter) | // using AngleSharp;<br/>ConvertHtmlToPlainText(IHtmlConverter converter) |
 | GetTextVariableManager() | MailSmartFormatter SmartFormatter |
 | SetVariables(Dictionary&lt;string, string&gt; vars) | n/a |
 | MailMessageGetMailMessage() | MimeMessage GetMimeMessage(object dataItem = default(object)) |
