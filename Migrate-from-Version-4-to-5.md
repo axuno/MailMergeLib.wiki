@@ -9,6 +9,7 @@ In order to migrate to version 5.0.0 the easiest way is:
 * You will get a bunch of compiler errors. Resolve them using the following table to find the counterparts for class properties and methods in version 5.
 
 Together with the examples in the Wiki or the UnitTests you will be able to fix any remaining code issues.
+This migration guide refers to versions 4.0.3 and 5.0.0.
 
 ## MailMergeSender
 
