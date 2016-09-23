@@ -8,7 +8,7 @@ The **major** changes are the following:
 In order to migrate to version 5.0.0 the easiest way is:
 * Remove any references to ```MailMergeLib``` version 4 and ```System.Net.Mail```
 * Add a reference to ```MailMergeLib``` version 5, ```MailKit``` and ```MimeKit```
-* You will get a bunch of compiler errors. Resolve them using the following table to find the counterparts for properties and methods in version 5.
+* You will get a bunch of compiler errors. Resolve them using the following table to find the counterparts for class properties and methods in version 5.
 
 Together with the examples in the Wiki or the UnitTests you will be able to fix any remaining code issues.
 
