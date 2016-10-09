@@ -48,3 +48,7 @@ var variables = new[]
 	}
 };
 ```
+Then use the ```IEnumerable``` overload of the send method:
+```csharp
+mms.Send(mmm, variables);
+```
