@@ -1,2 +1,2 @@
 # Welcome to the MailMergeLib wiki
-MailMergeLib is an SMTP template mail client library written in C# which provides comfortable mail merge capabilities and SMTP fail-over features, as well as handling ```{placeholders}``` in the text with data.
+MailMergeLib is an SMTP template mail client library written in C# which provides comfortable mail merge capabilities and SMTP fail-over features, as well as replacing ```{placeholders}``` in the text with data.
