@@ -1,5 +1,3 @@
-# Welcome to the MailMergeLib wiki
-
 ## Getting started
 
 ### Send a single mail message
