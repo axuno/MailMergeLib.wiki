@@ -1,4 +1,4 @@
 * [[Home]]
 * [[Getting Started]]
-* [[Formatting capabilities]]
+* [[Formatting apabilities]]
 * [[Migrate from version 4 to 5]]
