@@ -1,1 +1,1 @@
-Welcome to the MailMergeLib wiki!
+# Welcome to the MailMergeLib wiki
