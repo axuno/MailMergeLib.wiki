@@ -1,38 +1,64 @@
 <img src="https://raw.githubusercontent.com/axuno/MailMergeLib/master/MailMergeLlib.png" width="300" alt="Logo">
 
 # Welcome to the MailMergeLib wiki
-MailMergeLib is an SMTP template mail client library written in C# which provides comfortable mail merge capabilities and SMTP fail-over features, as well as replacing ```{placeholders}``` in the text with data.
+
+MailMergeLib is an SMTP template mail client library written in C# which provides comfortable mail merge capabilities and SMTP fail-over features, as well as replacing ```{placeholders}``` in the text with data. All relevant class instances can be saved and restored (Serialization).
 
 ## Getting started
 
+> **Note** ```MailMergeLib``` has a lot of options for formatting data in ```{placeholders}``` and configuring ```MailMergeMessage```s and ```MailMergeSender``` which are only scratched on the surface in this "Getting Started" section.
+
 ### Send a single mail message
+
+#### Create a Data Source
+
+First of all reference the library and create a simple data source. It's content will be used for ```{placeholders}```.
 
 ```csharp
 using MailMergeLib;
+var variables = new Dictionary<string, string>() { { "Email", "sample@example.com" }, {"Name", "John Specimen"} };
+```
+#### Create the Message Subject and Text Body
 
-var variables = new Dictionary<string, object>() { { "Email", "sample@example.com" }, {"Name", "John Specimen"} };
+Next a new message with plain text and HTML body parts. The HTML part is optional; you can create pure text messages as well. Placeholders are the key names of the Dictionary in curly braces.
 
-// create a new message with plain text and HTML body parts
-// Placeholders are the variable names in curly braces
-var mmm = new MailMergeMessage("Personal message for {Name}", "This is pure text for {Name}",
-			"<html><head><title>No title</title></head><body>This is HTML text for {Name}</body></html>");
+```csharp
+var mmm = new MailMergeMessage("Personal message for {Name}", 
+		"A simple message for {Name}",
+		"<html><head><title>No title</title></head><body>A simple message for {Name}</body></html>");
+```
+> **Note** Here the plain text was entered while creating the message. It can be derived from the HTML part by calling ```mmm.ConvertHtmlToPlainText()```
 
+#### Add the Mail Addresses
+
+Of course at least a *From* and a *To* mail address must be added. Again, ```{placeholders}``` can be used.
+
+```csharp
 mmm.MailMergeAddresses.Add(new MailMergeAddress(MailAddressType.From, "whatever@example.com"));
 mmm.MailMergeAddresses.Add(new MailMergeAddress(MailAddressType.To, "{Name}", "{Email}"));
+```
 
-// you want to see how the final message will look like? Just save it to a file and explore:
-// mmm.GetMimeMessage(variables).WriteTo("enter-your-filename-here.eml");
+Now we are done with the mail message. Curious how the final mail message will look like? Let's write it to a file and explore it with a text editor or a mail client like Microsoft Outlook.
 
+```csharp
+mmm.GetMimeMessage(variables).WriteTo("enter-your-filename-here.eml");
+```
+
+#### Create the Sender
+
+Creating sender for mail messages is as straight forward as with any mail client you are familiar with. With each instance of ```MailMergeSender``` a default array of ```SmtpClientConfig```s with one entry will be initialized.
+
+```csharp
 var mms = new MailMergeSender();
 
 mms.Config.MaxNumOfSmtpClients = 1;  // enough for a single email
 mms.Config.SmtpClientConfig[0].MessageOutput = MessageOutput.SmtpServer;
-mms.Config.SmtpClientConfig[0].ClientDomain = "mail.sample.com";
 mms.Config.SmtpClientConfig[0].SmtpHost = "smtp.mailprovider.net";
 mms.Config.SmtpClientConfig[0].SmtpPort = 587;
 mms.Config.SmtpClientConfig[0].NetworkCredential = new Credential("username", "password");
-mms.Config.SmtpClientConfig[0].MaxFailures = 3;
+mms.Config.SmtpClientConfig[0].MaxFailures = 3; // more throw an exception
 
+// Because the data parameter is an IEnumerable, it must be boxed to an object.
 mms.Send(mmm, (object) variables);
 ```
 ### Send a mail message to a list of recipients
@@ -41,17 +67,11 @@ Simply replace the variables part from the sample above with this:
 ```csharp
 var variables = new[]
 {
-	new {
-		Email = "sample@example.com",
-		Name = "John Specimen",
-	},
-	new {
-		Email = "mary@example.com",
-		Name = "Mary Specimen",
-	}
+	new { Email = "sample@example.com", Name = "John Specimen" },
+	new { Email = "mary@example.com",   Name = "Mary Specimen" }
 };
 ```
-Then use the ```IEnumerable``` overload of the send method:
+Then call the ```IEnumerable``` overload of the send method:
 ```csharp
 mms.Send(mmm, variables);
 ```
