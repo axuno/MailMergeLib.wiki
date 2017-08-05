@@ -1,5 +1,3 @@
-# Placeholders and Variables
-
 Before creating a mail message it makes sense to think about what shall be the data source for replacing ```{placeholders}``` with variable values.
 
 The data source can be any of the following types: Dictionary<string,object>, Dictionary<string,object>, ExpandoObject, DataRow, any class instances or anonymous types.
