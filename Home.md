@@ -18,6 +18,8 @@ First of all reference the library and create a simple data source. It's content
 using MailMergeLib;
 var variables = new Dictionary<string, string>() { { "Email", "sample@example.com" }, {"Name", "John Specimen"} };
 ```
+> **Note** Besides Dictionaries many more data types are supported.
+
 #### Create the Message Subject and Text Body
 
 Next a new message with plain text and HTML body parts. The HTML part is optional; you can create pure text messages as well. Placeholders are the key names of the Dictionary in curly braces.
