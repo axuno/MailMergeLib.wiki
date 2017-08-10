@@ -86,3 +86,65 @@ This is much better:
 * For a new *SalutationType* just add another part to the "Salutation" Template with no code
 * Need the message for another language? Edit the xml file and you're done.
 
+## Using Templates
+
+There are two strategies for using ```Templates``` in messages:
+
+* Add ```Templates``` to the ```MailMergeMessage``` so they become a fixed part of them
+* Manage Templates apart from ```MailMergeMessage```s
+
+### Temples as Part of the MailMergeMessage
+
+This way the ```Templates``` become a fixed part of the ```MailMergeMessage```. You can serialize the message to the file system and ```Templates``` will be included.
+
+```csharp
+var mmm = new MailMergeMessage();
+// some more stuff
+mmm.Templates.Clear();
+mmm.Templates.Add(new Template("Salutation",
+    new Parts
+    {
+        new Part(PartType.Plain, "Hi", "Hi {FirstName}"),
+        new Part(PartType.Html, "Hi", "Hi <b>{FirstName}</b><br>"),
+        new Part(PartType.Plain, "Dear", "Dear {FirstName}"),
+        new Part(PartType.Html, "Dear", "Dear <b>{FirstName}</b><br>"),
+        new Part(PartType.Plain, "Formal", "Dear Sir or Madam"),
+        new Part(PartType.Html, "Formal", "<b>Dear Sir or Madam</b><br>"),
+    }, "Formal"));
+mmm.Serialize("path-to-message", Encoding.UTF8);
+```
+
+### Attach the same Templates to serveral MailMergeMessages
+
+You can attach the ```Templates``` to different ```MailMergeMessage```. For this it will be useful to save the ```Templates``` to a file, and Add the ```Templates``` to new messages as needed.
+
+```csharp
+var templates = new Templates
+{
+    new Template("Salutation",
+        new Parts
+        {
+            new Part(PartType.Plain, "Hi", "Hi {FirstName}"),
+            new Part(PartType.Html, "Hi", "Hi <b>{FirstName}</b><br>"),
+            new Part(PartType.Plain, "Dear", "Dear {FirstName}"),
+            new Part(PartType.Html, "Dear", "Dear <b>{FirstName}</b><br>"),
+            new Part(PartType.Plain, "Formal", "Dear Sir or Madam"),
+            new Part(PartType.Html, "Formal", "<b>Dear Sir or Madam</b><br>"),
+        }, "Formal")
+};
+templates.Serialize("path-to-template-file", Encoding.UTF8);
+```
+```csharp
+var mmm1 = new MailMergeMessage();
+mmm1.Templates.AddRange(Templates.Deserialize("path-to-template-file", Encoding.UTF8));
+//later: save the message without the templates
+mmm1.Templates.Clear();
+mmm1.Serialize("path-to-message-1", Encoding.UTF8);
+```
+```csharp
+var mmm2 = new MailMergeMessage();
+mmm2.Templates.AddRange(Templates.Deserialize("path-to-template-file", Encoding.UTF8));
+//later
+mmm2.Templates.Clear();
+mmm2.Serialize("path-to-message-2", Encoding.UTF8);
+```
