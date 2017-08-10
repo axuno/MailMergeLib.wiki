@@ -148,3 +148,10 @@ mmm2.Templates.AddRange(Templates.Deserialize("path-to-template-file", Encoding.
 mmm2.Templates.Clear();
 mmm2.Serialize("path-to-message-2", Encoding.UTF8);
 ```
+
+### Logic Implemented in Templates
+
+* You do not need ```Parts``` with both ```PartType```s, ```PartType.Plain``` **and** ```PartType.Html```. ```PartType.Plain``` can be used for plain and HTML messages. If no ```PartType.Html``` exists for a HTML message, then ```PartType.Plain``` will be inserted.
+* If the ```Parts``` only contain one or two ```PartType```s with the same ```Key``` name, the first ```Part``` will be inserted if the ```DefaultKe```y of the ```Template``` is null.
+* Trying to add a ```Part``` with an existing ```Key``` name for the ```PartType``` will throw an exception.
+
