@@ -2,7 +2,7 @@ Settings of MailMergeLib consist of
 
 * The crypto key to encrypt credentials when settings are serialized
 * The ```SenderConfig``` - configuration of the ```MailMergeSender```
-  * One or more ```SmtpClientConfig```s to allow for fail-over from one to another ```SmtpClientConfig```, e.g. in case an SMTP is out of operation
+  * One or more ```SmtpClientConfig```s to allow for fail-over from one to another ```SmtpClientConfig```, e.g. in case an SMTP server is out of operation
 * The ```MessageConfig``` - the settings for ```MailMergeMessage```s
 
 All settings can be serialized and deserialized to a string, a stream or to the file system.
