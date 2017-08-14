@@ -22,11 +22,14 @@ var mms = new MailMergeSender {Config = s.SenderConfig};
 var mmm = new MailMergeMessage {Config = s.MessageConfig};
 ```
 
-When serializing a ```MailMergeMessage```, the ```Config``` will be saved (and restored) as well. So you have to overwrite it with your general settings as show above after deserialization.
+When serializing a ```MailMergeMessage```, the ```Config``` will be saved (and restored) as well. So you have to overwrite it with your general settings:
 
 ```Csharp
 var mmm = new MailMergeMessage {Config = s.MessageConfig};
 mmm.Serialize("path-to-message-file.xml");
+// more stuff
+mmm = MailMergeMessage.Deserialize("path-to-message-file.xml");
+mmm.Config = Settings.Deserialize("path-to-file.config").MessageConfig;
 ```
 
 Here is a complete overview of all configuration settings:
