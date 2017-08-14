@@ -123,3 +123,37 @@ var variable = new Dictionary<string, object>()
 };
 ```
 If you want to have the ```Email``` property, the ```{placeholder}``` would be ```{Recipient.Email}``` - just the same as with nest classes.
+
+## SmartObjects - Combine Several Data Sources
+
+```SmartObjects``` are a smart way to pass several data sources to the ```Send``` methods of a ```MailMergeSender```. Any of the data types mentioned above can be combined in ```SmartObjects```.
+
+Example:
+```csharp
+var d1 = new Dictionary<string,string> { {"myKey", "myValue"} };
+var d2 = new Dictionary<string,string> { {"mySecondKey", "mySecondValue"} };
+var smartObj = new SmartObjects();
+smartObj.AddRange(new object[] {d1, d2});
+
+// get the SmartFormatter which is used when processing message content
+var smartFormatter = new MailMergeMessage().SmartFormatter;
+var result = smartFormatter.Format("{myKey} - {mySecondKey}", smartObj);
+// result: "myValue - mySecondValue"
+````
+Here is the analogy with a ```MailMergeMessage```:
+```csharp
+var mailMergeMessage = new MailMergeMessage("Some subject", "{myKey} - {mySecondKey}");
+new MailMergeSender().Send(mailMergeMessage, smartObj);
+// The plain text body of the message will read: 
+// "myValue - mySecondValue"
+```
+
+**Note 1**:
+
+In case more than one object has the same member (or key) name, the value of the first object in the list will prevail. Change the order of objects in the list to change the object priority.
+If ```d2``` in the example above would also have "myKey" as the dictionary key - same as ```d1``` - then the value of ```d2``` would not be accessible within the ```SmartObjects```.
+
+
+**Note 2**:
+
+In cases where mail messages shall be generated for a number of records, it is of course also allowed to to pass a ```List<SmartObjects>``` as a parameter to the send methods.
