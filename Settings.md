@@ -76,7 +76,9 @@ var settings = new Settings
                 NetworkCredential = new Credential("user", "password"),
                 // after this number of trials per message sending will be aborted
                 MaxFailures = 3,
+                // time to wait for the next trial after a failure
                 RetryDelayTime = 500,
+                // some SMTP servers will block otherwise:
                 DelayBetweenMessages = 100,
                 // depends on SMTP server configuration
                 SecureSocketOptions = SecureSocketOptions.StartTlsWhenAvailable,
@@ -84,7 +86,9 @@ var settings = new Settings
                 LocalEndPoint = new IPEndPoint(192.168.100.123, 654),
                 // depends on SMTP server configuration
                 SslProtocols = SslProtocols.Ssl3,
+                // client domain name used in the initial SMTP protocol request to connect to an SMTP server:
                 ClientDomain = "mail.sender.domain",
+                // timeout for a single message
                 Timeout = 1800
             },
             new SmtpClientConfig()
