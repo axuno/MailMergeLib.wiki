@@ -92,7 +92,7 @@ Modern mail clients are able to deal with ```Encoding.UTF8``` as the most widesp
 For simple scenarios the ```MailMergeMessage.PlainText``` can be automatically derived from the ```MailMergeMessage.HtmlText```:
 
 ```Csharp
-mmm.PlainText = mmm.ConvertHtmlToPlainText();
+mmm.ConvertHtmlToPlainText();
 ```
 
 If the built-in converter does not fulfill your requirments, you can use your own by implementing the interface ```IHtmlConverter```.
@@ -182,6 +182,8 @@ You could e.g. add a header which Microsoft Outlook honors as the expiration dat
 ```Csharp
 mmm.Headers.Add(HeaderId.Expires, Encoding.UTF8, DateTime.Now.AddDays(30).ToString("EEE, d MMM yyyy hh:mm:ss Z"));
 ```
+All available headers are part of the ```HeaderId``` enumeration.
+
 
 ## Save and Restore a MailMergeMessage
 
@@ -189,5 +191,6 @@ Mail messages can easily be stored and restored to/from XML. The XML can be seri
 
 ```Csharp
 mmm.Serialize("path-to-file.xml", Encoding.UTF8);
+// and later:
 mmm = MailMergeMessage.Deserialize("path-to-file.xml", Encoding.UTF8);
 ```
