@@ -136,7 +136,7 @@ Although it will be rarely necessary to add image files manually, but you can:
 ```Csharp
 mmm.AddExternalInlineAttachment(new FileAttachment("filename.jpg", "cid-for-manual-inline-att"));
 ```
-In this case, however, you'll also have to take care about the reference of the image tag:
+In this case, however, you'll also have to take care of the reference of the image tag:
 ```Html
 <img src="cid:cid-for-manual-inline-att" />
 ```

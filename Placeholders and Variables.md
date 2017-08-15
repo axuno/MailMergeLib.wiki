@@ -157,3 +157,4 @@ If ```d2``` in the example above would also have "myKey" as the dictionary key -
 **Note 2**:
 
 In cases where mail messages shall be generated for a number of records, it is of course also allowed to to pass a ```List<SmartObjects>``` as a parameter to the send methods.
+

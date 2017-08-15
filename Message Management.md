@@ -39,3 +39,10 @@ foreach (var info in fms.ScanForMessages())
     await mms.SendAsync(mmm, variables);
 }
 ```
+These few lines of code are the essence that you need to send a bunch of mail messages.
+
+
+### Interface IMessageStore
+
+You can implement your own message store by implementing the ```IMessageStore``` interface. This could become e.g. a "MySqlMessageStore". For this task [Dapper](https://github.com/StackExchange/Dapper), a Micro-ORM supporting SQL Server, MySQL, Sqlite, SqlCE, Firebird etc. could be interesting.
+
