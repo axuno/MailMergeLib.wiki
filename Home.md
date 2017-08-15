@@ -43,7 +43,9 @@ mmm.MailMergeAddresses.Add(new MailMergeAddress(MailAddressType.To, "{Name}", "{
 Now we are done with the mail message. Curious how the final mail message will look like? Let's write it to a file and explore it with a text editor or a mail client like Microsoft Outlook.
 
 ```csharp
-mmm.GetMimeMessage(variables).WriteTo("enter-your-filename-here.eml");
+var mime = mmm.GetMimeMessage(variables);
+mime.WriteTo("enter-your-filename-here.eml")
+MailMergeMessage.DisposeFileStreams(mime);
 ```
 
 #### Create the Sender
