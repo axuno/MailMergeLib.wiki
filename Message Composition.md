@@ -98,7 +98,7 @@ mmm.ConvertHtmlToPlainText();
 If the built-in converter does not fulfill your requirments, you can use your own by implementing the interface ```IHtmlConverter```.
 
 ```Csharp
-mmm.PlainText = mmm.ConvertHtmlToPlainText(mySpecialHtmlConverter);
+mmm.ConvertHtmlToPlainText(mySpecialHtmlConverter);
 ```
 
 #### HTML Text
