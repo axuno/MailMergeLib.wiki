@@ -125,6 +125,7 @@ An exciting matter about HTML text is, that you can enrich the text with images.
 
 * Same as with plain text, HTML text may contain ```{placeholders}``` for variables.
 * For image files (and other attachment files) it is recommended to supply a base path to the location of the files, instead of using absolute paths for each image. This can be achieved by ```<base href="..."/>```. However, it is better to code ```mmm.Config.FileBaseDirectory="path-to-files"```, because this path will be used for images *and* other attachment files. 
+* The filename (```Image``` is this example) may be a relative path.
 * The image HTML tag contains the placeholder ```{Image}``` which will be replaced with the variable value, e.g. "john.jpg". At the same time the image file will be added to the message as a "linked resource" and the image tag will change to ```<img src="cid:..." ```.
 * If you would include any ```<script>``` tags, these would be removed.
 
@@ -154,7 +155,7 @@ mmm.FileAttachments.Add(new FileAttachment("{Attachment}", "Event.pdf", "applica
 
 * Use the ```FileBaseDirectory``` config setting instead of having absolute paths to files.
 * The constructor for a ```FileAttachment``` takes as parameters
-  * the name of the file in the file system
+  * the name of the file in the file system. The filename (```Attachment``` is this example) may be a relative path.
   * the display name that the recipient of the mail message will see
   * the mime type (optional). ```MailMergeLib``` is able to detect the corrent mime type for the most common file types.
 
