@@ -2,6 +2,7 @@
 * [[Placeholders and Variables]]
 * [[Settings]]
 * [[Message Composition]]
+* [[Message Management]]
 * [[Templates]]
 * [[Formatting Capabilities]]
 * [[Migrate from version 4 to 5]]
