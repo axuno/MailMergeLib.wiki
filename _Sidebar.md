@@ -1,7 +1,7 @@
 * [[Home]]
 * [[Placeholders and Variables]]
 * [[Settings]]
-* [[Compose a Message]]
+* [[Message Composition]]
 * [[Templates]]
 * [[Formatting Capabilities]]
 * [[Migrate from version 4 to 5]]

@@ -182,3 +182,12 @@ You could e.g. add a header which Microsoft Outlook honors as the expiration dat
 ```Csharp
 mmm.Headers.Add(HeaderId.Expires, Encoding.UTF8, DateTime.Now.AddDays(30).ToString("EEE, d MMM yyyy hh:mm:ss Z"));
 ```
+
+## Save and Restore a MailMergeMessage
+
+Mail messages can easily be stored and restored to/from XML. The XML can be serialized to a file system file, a stream or a string.
+
+```Csharp
+mmm.Serialize("path-to-file.xml", Encoding.UTF8);
+mmm = MailMergeMessage.Deserialize("path-to-file.xml", Encoding.UTF8);
+```
