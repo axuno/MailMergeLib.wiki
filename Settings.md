@@ -82,8 +82,8 @@ var settings = new Settings
                 DelayBetweenMessages = 100,
                 // depends on SMTP server configuration
                 SecureSocketOptions = SecureSocketOptions.StartTlsWhenAvailable,
-                // set when you have several TCP/IP adapters
-                LocalEndPoint = new IPEndPoint(192.168.100.123, 654),
+                // set when you have several TCP/IP adapters, null for the default
+                LocalEndPoint = new IPEndPoint(192.168.100.123, 8000),
                 // depends on SMTP server configuration
                 SslProtocols = SslProtocols.Ssl3,
                 // client domain name used in the initial SMTP protocol request to connect to an SMTP server:
