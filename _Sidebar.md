@@ -5,5 +5,6 @@
 * [[Templates]]
 * [[Formatting Capabilities]]
 * [[Message Management]]
+* [[Sender]]
 * [[Migrate from version 4 to 5]]
 * [API Documentation](https://axuno.net/mailmergelib/docs/)
