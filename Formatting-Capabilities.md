@@ -4,6 +4,8 @@ Generally, formatting of ```{placeholders}``` is fully compatible with ```string
 
 > For details please refer to the **[SmartFormat Wiki](https://github.com/scottrippey/SmartFormat.NET/wiki)**.
 
+> **Note** The ```MailMergeMessage.SmartFormatter``` gives full access to SmartFormat.Net, so there is no need to install this library separately.
+
 Simple format string examples:
 
 * variable of type DateTime: ```"{Date:yyyy-MM-dd}"```  
