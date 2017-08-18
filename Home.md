@@ -61,10 +61,16 @@ mms.Config.SmtpClientConfig[0].SmtpHost = "smtp.mailprovider.net";
 mms.Config.SmtpClientConfig[0].SmtpPort = 587;
 mms.Config.SmtpClientConfig[0].NetworkCredential = new Credential("username", "password");
 mms.Config.SmtpClientConfig[0].MaxFailures = 3; // more throw an exception
-
+```
+```csharp
 // Because the data parameter is an IEnumerable, it must be boxed to an object.
 mms.Send(mmm, (object) variables);
 ```
+or
+```csharp
+await mms.SendAsync(mmm, (object) variables);
+```
+
 ### Send a mail message to a list of recipients
 
 Simply replace the variables part from the sample above with this:
@@ -79,3 +85,8 @@ Then call the ```IEnumerable``` overload of the send method:
 ```csharp
 mms.Send(mmm, variables);
 ```
+or
+```csharp
+await mms.SendAsync(mmm, variables);
+```
+
