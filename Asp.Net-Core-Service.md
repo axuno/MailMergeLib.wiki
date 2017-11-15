@@ -1,4 +1,4 @@
-This is how to integrate ```MailMergeLib``` as a service into an ASP.NET Core application.
+This is how to integrate ```MailMergeLib``` as a service into an ASP.NET Core 2.0 application.
 
 **Step 1**: Create an interface for the service we will create.
 ```Csharp
