@@ -56,6 +56,7 @@ services.Configure<MailMergeServiceConfig>(
             // make relative paths absolute - ready to use
             fms.SearchFolders[i] = Path.Combine(_hostingEnvironment.WebRootPath, fms.SearchFolders[i]);
         }
+        options.MessageStore = fms;
     });
 ```
 **Step 6**: Create an MVC Controller with the following ctor:
