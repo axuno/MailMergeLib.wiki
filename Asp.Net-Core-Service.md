@@ -36,13 +36,25 @@ public class MailMergeServiceConfig
     public IMessageStore MessageStore { get; set; }
 }
 ```
-**Step 4**: Add service in ```Startup.ConfigureServices(IServiceCollection services)```
+**Step 4**: Add an extension method for adding MailMerge services to the DI container
 ```Csharp
-services.AddTransient<IMailMergeService, MailMergeService>();
+public static class MailMergeServiceCollectionExtensions
+{
+    public static IServiceCollection AddMailMergeService(this IServiceCollection services, Action<MailMergeServiceConfig> config)
+    {
+        if (services == null)
+            throw new ArgumentNullException(nameof(services));
+        if (config == null)
+            throw new ArgumentNullException(nameof(config));
+        services.Configure<MailMergeServiceConfig>(config);
+        services.AddTransient<IMailMergeService, MailMergeService>();
+        return services;
+    }
+}
 ```
-**Step 5**: Configure the ```MergeMergeService``` to fit to your needs:
+**Step 5**: Add the ```MergeMergeService``` and configure to fit your needs:
 ```Csharp
-services.Configure<MailMergeServiceConfig>(
+services.AddMailMergeService(
     options =>
     {
         options.Settings = Settings.Deserialize(
