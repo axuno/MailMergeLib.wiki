@@ -4,9 +4,9 @@
 
 MailMergeLib is an SMTP template mail client library written in C# which provides comfortable mail merge capabilities and SMTP fail-over features, as well as replacing ```{placeholders}``` in the text with data. All relevant class instances can be saved and restored (Serialization).
 
-## Getting started
+## Jump Start
 
-> **Note** ```MailMergeLib``` has a lot of options for formatting data in ```{placeholders}``` and configuring ```MailMergeMessage```s and ```MailMergeSender``` which are only scratched on the surface in this "Getting Started" section.
+> **Note** ```MailMergeLib``` has a lot of options for formatting data in ```{placeholders}``` and configuring ```MailMergeMessage```s and ```MailMergeSender``` which are only scratched on the surface in this "Jump Start" section.
 
 ### Send a single mail message
 
@@ -90,3 +90,5 @@ or
 await mms.SendAsync(mmm, variables);
 ```
 
+### Gain: There is much more
+Read the docs...
