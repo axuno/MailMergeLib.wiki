@@ -7,5 +7,6 @@
 * [[Message Error Handling]]
 * [[Message Storage]]
 * [[Sender]]
+* [[Asp.Net Core Service]]
 * [[Migrate from version 4 to 5]]
 * [API Documentation](https://axuno.net/mailmergelib/docs/)
