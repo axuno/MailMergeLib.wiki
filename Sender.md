@@ -85,10 +85,15 @@ Event arguments let you observe
 // Event raising when getting the merged MimeMessage of the MailMergeMessage has failed.
 mms.OnMessageFailure += (mailMergeSender, messageFailureArgs) => { }; 
 ```
-Event arguments let you observe
+Event arguments let you observe and tackle failures during message generation.
+
 * MailMergeMessage
-* data source
-* exception (if any)
+* The data source which was involved during message generation
+* An AggregateException with *all* reasons in detail why it was thrown, and a MimeMessage, as far as it could be generated.
+* A MimeMessage parameter which can be returned to the caller.
+* A bool parameter to decide whether the sender should raise a MailMergeMessageException
+
+See more details in chapter Message Error Handling.
 
 #### MailMergeSender.OnBeforeSend
 ```csharp
