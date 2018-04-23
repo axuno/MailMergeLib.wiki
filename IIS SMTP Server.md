@@ -64,7 +64,7 @@ var smtpClient = new System.Net.Mail.SmtpClient
 };
 smtpClient.Send(mailMsg);
 ```
-**When you open this EML file with Thunderbird or Outlook, you will notice that some of the images are not displayed**. 
+**When you open this EML file with Thunderbird or Outlook, you will notice that some of the images are not displayed**, because dot stuffing breaks the image URLs.
 
 #### MailMergeLib Behavior
 
