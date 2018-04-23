@@ -9,4 +9,5 @@
 * [[Sender]]
 * [[Asp.Net Core Service]]
 * [[Migrate from version 4 to 5]]
+* [[IIS SMTP Server]]
 * [API Documentation](https://axuno.net/mailmergelib/docs/)
