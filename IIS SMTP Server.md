@@ -14,12 +14,12 @@ IIS SMTP Server expects that - if a line in an EML file starts with a dot - this
 
 MailMergeLib will produce EML files compliant to the [rfc1521](https://www.ietf.org/rfc/rfc1521.txt) standard, i.e. without "dot stuffing".
 
-```System.Net.Mail.SmtpClient``` and IIS SMTP Server are a "couple" in this respect. ```System.Net.Mail.SmtpClient``` procudes the EML files with the dot suffing, that IIS SMTP Servers expects, when ```SmtpDeliveryMethod.SpecifiedPickupDirectory``` is chosen.
+```System.Net.Mail.SmtpClient``` and IIS SMTP Server are a "couple" in this respect. ```System.Net.Mail.SmtpClient``` procudes the EML files with the dot stuffing, that IIS SMTP Servers expects, when ```SmtpDeliveryMethod.SpecifiedPickupDirectory``` is chosen.
 
 
 ### Solutions
 
-* only use ```ContentEncoding.Base64``` in ```MailMergeLib``` (do dots at the beginning of line) 
+* only use ```ContentEncoding.Base64``` in ```MailMergeLib``` (no dots ever at the beginning of line) 
 * use IIS SMTP Server with SMTP protocol (recommended)
 * replace single dots with double dots before transfering EML files to the pickup directory
 
