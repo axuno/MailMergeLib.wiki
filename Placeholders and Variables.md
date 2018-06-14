@@ -13,12 +13,22 @@ All singular data target to one email message.
 
 ### Dictionary
 
-When using a ```Dictionary``` as the data source, the elements' ```Key``` will be the text for the ```{placeholder}```, and the elements' ```Value``` will become the string inserted:
+When using a ```Dictionary``` as the data source, the elements' ```Key``` will be the text for the ```{placeholder}```, and the elements' ```Value``` will become the inserted string :
 
 ```csharp
 var variable = new Dictionary<string, string>() { { "Email", "sample@example.com" } };
 ```
-Note: Singular data of type ```Dictionary``` (and other ```IEnumerable```) must be casted to an ```object```.
+Note: Singular data of type ```Dictionary``` (and other ```IEnumerable```) must be cast to an ```object```.
+
+### JSON JObject
+
+JSON comes in handy when processing data in a web api application where the argument submitted from the browser to the controller is a JObject.
+
+When using a ```JObject``` as the data source, the tokens' ```Key``` will be the text for the ```{placeholder}```, and the tokens' ```Value``` will become the inserted string :
+
+```csharp
+var variable = JObject.Parse("{'Name':'John','Email':'sample@example.com'}");
+```
 
 ### Anonymous Type
 
@@ -79,6 +89,24 @@ var several = new[]
 	new { Email = "sample@example.com", Name = "John Specimen" },
 	new { Email = "mary@example.com",   Name = "Mary Specimen" }
 };
+```
+
+#### JSON JArray
+
+JSON comes in handy when processing data in a web api application where the argument submitted from the browser to the controller is a JObject or JArray. JSON Arrays are also ```IEnumerable```. 
+
+```csharp
+var several = JArray.Parse(@"
+[
+    { 'Email': 'email.1@example.com', 'Name': 'John' },
+    { 'Email': 'email.2@example.com', 'Name': 'Mary' }
+]
+");
+```
+Another scenario is working with queries from SQL Server:
+```SQL
+SELECT 'John' AS [FirstName], 'Doe' AS [LastName], 'email@example.com' AS [Email]
+FOR JSON PATH, ROOT('Newsletters')
 ```
 
 ### DataRows
