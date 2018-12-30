@@ -129,6 +129,28 @@ An exciting matter about HTML text is, that you can enrich the text with images.
 * The image HTML tag contains the placeholder ```{Image}``` which will be replaced with the variable value, e.g. "john.jpg". At the same time the image file will be added to the message as a "linked resource" and the image tag will change to ```<img src="cid:..." ```.
 * If you would include any ```<script>``` tags, these would be removed.
 
+##### Increase compatibility of HTML messages with mail readers
+
+What we should have in mind for HTML messages is to use
+* static, table-based layouts - no responsive laylouts
+* HTML tables which are nested as needed
+* templates with a width of 600-800 pixels
+* only simple, **inline CSS**
+
+For inlining CSS there is a very good solution: [PreMailer](https://github.com/milkshakesoftware/PreMailer.Net), available on [NuGet](https://www.nuget.org/packages/PreMailer.Net/), which works perfectly together with ```MailMergeLib```.
+
+In the most simple way inlining CSS works like that:
+
+```Csharp
+var mmm = new MailMergeMessage(...); // create your mail message
+mmm.HtmlText = "..."; // set your HTML part, using CSS
+var result = PreMailer.MoveCssInline(mmm.HtmlText);
+if (result.Warnings.Length > 0) { // process any warnings }
+mmm.HtmlText = result.Html;  // set the processed HTML with CSS inlined.
+```
+In a future version, we are considering to implement a hook to ```PreMailer```. They are also using ```AngleSharp```, so we could avoid to parse the HTML part twice. 
+Note: Currently ```PreMailer``` unfortunately does not come with a constructor taking an ```AngleSharp``` ```IHtmlDocument``` as an argument.
+
 ##### Adding Images for HTML Manually
 
 Although it will be rarely necessary to add image files manually, but you can:
