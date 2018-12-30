@@ -139,7 +139,7 @@ What we should have in mind for HTML messages is to use
 
 For inlining CSS there is a very good solution: [PreMailer](https://github.com/milkshakesoftware/PreMailer.Net), available on [NuGet](https://www.nuget.org/packages/PreMailer.Net/), which works perfectly together with ```MailMergeLib```.
 
-In the most simple way inlining CSS works like that:
+In a very simple way - all HTML is included in ```MailMergeMessage.HtmlText``` - inlining CSS works like that:
 
 ```Csharp
 var mmm = new MailMergeMessage(...); // create your mail message
@@ -148,7 +148,7 @@ var result = PreMailer.MoveCssInline(mmm.HtmlText);
 if (result.Warnings.Length > 0) { // process any warnings }
 mmm.HtmlText = result.Html;  // set the processed HTML with CSS inlined.
 ```
-In a future version, we are considering to implement a hook to ```PreMailer```. They are also using ```AngleSharp```, so we could avoid to parse the HTML part twice. 
+In a future version, we are considering to implement a hook to ```PreMailer```. They are also using ```AngleSharp```, so we could avoid to parse the HTML part twice, and make templates work as well. 
 Note: Currently ```PreMailer``` unfortunately does not come with a constructor taking an ```AngleSharp``` ```IHtmlDocument``` as an argument.
 
 ##### Adding Images for HTML Manually
