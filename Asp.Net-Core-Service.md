@@ -17,11 +17,10 @@ public class MailMergeService : IMailMergeService
     {
         Settings = serviceConfig.Value.Settings;
         MessageStore = serviceConfig.Value.MessageStore;
-        Sender = new MailMergeSender {Config = serviceConfig.Value.Settings.SenderConfig};
     }
     public Settings Settings { get; }
     public IMessageStore MessageStore { get; }
-    public MailMergeSender Sender { get; }
+    public MailMergeSender Sender => new MailMergeSender { Config = Settings.SenderConfig };
     public MailMergeMessage CreateDefaultMessage()
     {
         return new MailMergeMessage {Config = Settings.MessageConfig, PlainText = string.Empty, HtmlText = string.Empty, Subject = string.Empty};
