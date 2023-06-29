@@ -8,6 +8,6 @@
 * [[Message Storage]]
 * [[Sender]]
 * [[Asp.Net Core Service]]
+* [[Migrate from v5.x to 5.11+]]
 * [[Migrate from version 4 to 5]]
 * [[IIS SMTP Server]]
-* [API Documentation](https://axuno.net/mailmergelib/docs/)
